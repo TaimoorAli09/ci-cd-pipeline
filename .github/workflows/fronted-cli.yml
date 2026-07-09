@@ -1,0 +1,35 @@
+# ==========================================
+# NOTE 1: PIPELINE NAME
+# ==========================================
+# 'name' aik FIXED keyword hai. Iske aage aap apni marzi ka custom naam 
+# likhte hain jo GitHub ke dashboard par khoobsurat sa nazar aata hai.
+name: RAG Chatbot Core Production Engine
+
+# ==========================================
+# NOTE 2: THE TRIGGER (AUTOMATION ENGINE)
+# ==========================================
+# 'on' aik FIXED keyword hai. Yeh GitHub ko batata hai k pipeline KAB chalani hai.
+on:
+  # 'push' ka matlab hai: Jab bhi is branch par direct code pheka jaye
+  push:
+    branches: [ main ] # Custom Name: Aap ki main branch ka naam
+
+  # 'pull_request' ka matlab hai: Jab koi developer apna code merge karne ki request khole
+  pull_request:
+    # '*' ka matlab hai dunya ki KOI BHI branch (feature1, dev, bug-fix) 
+    # jab 'main' ke liye PR khole gi, yeh pipeline alert ho jaye gi.
+    branches: [ main ]
+
+# ==========================================
+# NOTE 3: THE SERVER ROOM (JOBS)
+# ==========================================
+# 'jobs' aik FIXED keyword hai. Iska matlab hai k yahan se hamare main tasks shuru ho rahe hain.
+jobs:
+
+  # 'validate-and-test' aik CUSTOM name hai. Yeh is job ki ID hai.
+  # Aap isay 'test_job' ya 'my_job_1' bhi rakh sakte hain.
+  validate-and-test:
+    
+    # 'runs-on' aik FIXED keyword hai. Yeh GitHub se computer mangta hai.
+    # 'ubuntu-latest' aik FIXED server type hai (Linux machine) jo GitHub hamare liye free me on karta hai.
+    runs-on: ubuntu-latest
