@@ -45,11 +45,11 @@ jobs:
       # STEP 3: HTML File Verification
       - name: 📄 Validating index.html Presence
         run: |
-          echo "Checking if index.html is present at the root..."
-          if [ -f index.html ]; then
+          echo "Checking if frontend/index.html is present at the root..."
+          if [ -f frontend/index.html ]; then
             echo "✅ HTML file detected successfully!"
           else
-            echo "❌ ERROR: index.html is missing from the repository root folder!"
+            echo "❌ ERROR: frontend/index.html is missing from the repository root folder!"
             exit 1
           fi
 
@@ -58,9 +58,9 @@ jobs:
         run: |
           echo "Initiating Node.js compilation and syntax engine check..."
           # Agar script.js hai to node -c command uski galtiyan pakar legi bina code run kiye
-          if [ -f script.js ]; then 
-            node -c script.js
+          if [ -f frontend/script.js ]; then 
+            node -c frontend/script.js
             echo "🔥 Success! script.js has passed all syntax checks without any errors."
           else
-            echo "⚠️ WARNING: script.js not found in this branch. Skipping test."
+            echo "⚠️ WARNING: frontend/script.js not found in this branch. Skipping test."
           fi
