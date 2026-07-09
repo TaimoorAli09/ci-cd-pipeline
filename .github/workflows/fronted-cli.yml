@@ -1,35 +1,66 @@
-# ==========================================
-# NOTE 1: PIPELINE NAME
-# ==========================================
-# 'name' aik FIXED keyword hai. Iske aage aap apni marzi ka custom naam 
-# likhte hain jo GitHub ke dashboard par khoobsurat sa nazar aata hai.
-name: RAG Chatbot Core Production Engine
+# =========================================================================
+# PIPELINE NAME: GitHub Dashboard par isi naam se aap ka project dikhega
+# =========================================================================
+name: RAG Chatbot Frontend CI Engine
 
-# ==========================================
-# NOTE 2: THE TRIGGER (AUTOMATION ENGINE)
-# ==========================================
-# 'on' aik FIXED keyword hai. Yeh GitHub ko batata hai k pipeline KAB chalani hai.
+# =========================================================================
+# TRIGGERS: Yeh pipeline kab kab automatic chal paregi
+# =========================================================================
 on:
-  # 'push' ka matlab hai: Jab bhi is branch par direct code pheka jaye
+  # Trigger 1: Jab main branch par direct code push ho
   push:
-    branches: [ main ] # Custom Name: Aap ki main branch ka naam
-
-  # 'pull_request' ka matlab hai: Jab koi developer apna code merge karne ki request khole
+    branches: [ main ]
+  
+  # Trigger 2: Dunya ki koi bhi branch (like feature1) jab main ke liye PR khole
   pull_request:
-    # '*' ka matlab hai dunya ki KOI BHI branch (feature1, dev, bug-fix) 
-    # jab 'main' ke liye PR khole gi, yeh pipeline alert ho jaye gi.
     branches: [ main ]
 
-# ==========================================
-# NOTE 3: THE SERVER ROOM (JOBS)
-# ==========================================
-# 'jobs' aik FIXED keyword hai. Iska matlab hai k yahan se hamare main tasks shuru ho rahe hain.
+# =========================================================================
+# JOBS: GitHub ke cloud server par hone wale main tasks
+# =========================================================================
 jobs:
-
-  # 'validate-and-test' aik CUSTOM name hai. Yeh is job ki ID hai.
-  # Aap isay 'test_job' ya 'my_job_1' bhi rakh sakte hain.
-  validate-and-test:
-    
-    # 'runs-on' aik FIXED keyword hai. Yeh GitHub se computer mangta hai.
-    # 'ubuntu-latest' aik FIXED server type hai (Linux machine) jo GitHub hamare liye free me on karta hai.
+  frontend-automation-test:
+    # GitHub hume background me Ubuntu Linux ka fresh virtual computer on kar ke dega
     runs-on: ubuntu-latest
+
+    # Line-by-line chalne wali terminal commands aur plugins (Steps)
+    steps:
+
+      # STEP 1: Code download karna (Checkout)
+      - name: 📥 Pulling Latest Git Code
+        # Uses ka matlab hai GitHub ka bana-banaya tool chalao jo code server par copy kar de
+        uses: actions/checkout@v4
+
+      # STEP 2: Directory Check (Files ka verify hona)
+      - name: 📂 Verifying Project Directory Structure
+        # Run ka matlab hai normal linux terminal commands chalana
+        run: |
+          echo "====================================================="
+          echo "🤖 Taimoor, GitHub server par aap ka rasta yeh hai:"
+          pwd
+          echo "📦 Files copied to GitHub cloud machine:"
+          ls -la
+          echo "====================================================="
+
+      # STEP 3: HTML File Verification
+      - name: 📄 Validating index.html Presence
+        run: |
+          echo "Checking if index.html is present at the root..."
+          if [ -f index.html ]; then
+            echo "✅ HTML file detected successfully!"
+          else
+            echo "❌ ERROR: index.html is missing from the repository root folder!"
+            exit 1
+          fi
+
+      # STEP 4: JavaScript Syntax Validation
+      - name: ⚡ Running JavaScript Syntax Testing
+        run: |
+          echo "Initiating Node.js compilation and syntax engine check..."
+          # Agar script.js hai to node -c command uski galtiyan pakar legi bina code run kiye
+          if [ -f script.js ]; then 
+            node -c script.js
+            echo "🔥 Success! script.js has passed all syntax checks without any errors."
+          else
+            echo "⚠️ WARNING: script.js not found in this branch. Skipping test."
+          fi
