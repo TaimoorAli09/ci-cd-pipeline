@@ -1,5 +1,5 @@
 function sendMessage() {
-    const input = document.getElementById('userInput');
+    const input = document.getElementById('userInputarea');
     const chatBox = document.getElementById('chatBox');
     
     if (input.value.trim() !== "") {
